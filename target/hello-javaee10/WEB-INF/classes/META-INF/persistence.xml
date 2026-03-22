@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             version="3.1"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+                                 https://jakarta.ee/xml/ns/persistence/persistence_3_1.xsd">
+
+    <persistence-unit name="myPu" transaction-type="JTA">
+        <exclude-unlisted-classes>false</exclude-unlisted-classes>
+
+        <class>academy.learningprogramming.entity.Todo</class>
+
+        <properties>
+            <!-- H2 Database example -->
+            <property name="jakarta.persistence.jdbc.driver" value="org.h2.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:mem:test;DB_CLOSE_DELAY=-1"/>
+            <property name="jakarta.persistence.jdbc.user" value="rohit"/>
+            <property name="jakarta.persistence.jdbc.password" value="rohit"/>
+
+            <!-- Let EclipseLink create tables -->
+            <property name="jakarta.persistence.schema-generation.database.action" value="create"/>
+
+            <!-- Optional: logging -->
+            <property name="eclipselink.logging.level" value="FINE"/>
+        </properties>
+    </persistence-unit>
+
+</persistence>
