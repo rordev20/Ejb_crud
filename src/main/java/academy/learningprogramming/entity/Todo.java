@@ -4,12 +4,17 @@
  */
 package academy.learningprogramming.entity;
 
+import jakarta.json.bind.annotation.JsonbDateFormat;
 import java.time.LocalDate;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
+import jakarta.validation.constraints.FutureOrPresent;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 /**
  *
@@ -21,8 +26,16 @@ public class Todo {
         @Id
         @GeneratedValue(strategy = GenerationType.AUTO)
         private Long id;
-	    private String task;
-	    private LocalDate dueDate;
+        
+        @NotEmpty(message = "Task Must be set")
+        @Size(min = 10, message = "Task should not be less than 10 characters")
+	private String task;
+        
+        @NotNull(message = "Due date must be set")
+        @FutureOrPresent(message = "Due date must be in the present or future")
+        @JsonbDateFormat(value = "yyyy-MM-dd")
+	private LocalDate dueDate;
+        
         private boolean isCompleted;
         private LocalDate dateCompleted;
         private LocalDate dateCreated;

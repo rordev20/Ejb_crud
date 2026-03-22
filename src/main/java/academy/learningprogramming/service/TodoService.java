@@ -42,6 +42,11 @@ public class TodoService{
     
     public List<Todo> getTodos() {
       return entityManager.createQuery("select t from Todo t", Todo.class).getResultList();
-    } 
+    }
+
+    public Todo findToDoById(Long id) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+    
     
 }

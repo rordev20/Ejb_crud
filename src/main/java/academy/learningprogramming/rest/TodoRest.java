@@ -15,6 +15,7 @@ import jakarta.ws.rs.PUT;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
@@ -61,4 +62,15 @@ public class TodoRest {
    public List<Todo> getTodos() {
      return (List<Todo>) todoService.getTodos();
    }
+   
+   @Path("status")
+   @POST
+   public Response markAsComplete(@QueryParam("id") Long id) {
+       Todo todo = todoService.findTodoById(id);
+       todo.setIsCompleted(true);
+       todoService.updateTodo(todo);
+       return Response.ok(todo).build();
+       
+   }
+   
 }
